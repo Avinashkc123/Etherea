@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETHEREA Journeys | Curated Journeys. Created Around You.</title>
+  <meta name="description" content="ETHEREA Journeys creates personalised luxury travel, experiential journeys and wellness escapes in India and worldwide.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ETHEREA Journeys">
+  <meta property="og:title" content="ETHEREA Journeys | Curated Journeys. Created Around You.">
+  <meta property="og:description" content="ETHEREA Journeys creates personalised luxury travel, experiential journeys and wellness escapes in India and worldwide.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1602002418086-825201691375?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="logo" href="#top">ETHEREA</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-panel" id="nav-panel">
+        <ul class="nav-links">
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#wellness">Wellness</a></li>
+          <li><a href="#journeys">Journeys</a></li>
+        </ul>
+        <a class="nav-cta" href="#design">Let us design your journey</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ── 1. Hero ── -->
+    <section class="hero" id="hero" aria-label="ETHEREA Journeys">
+      <div class="hero-media">
+        <img id="hero-img"
+          src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=90"
+          alt="Golden light over a vast dramatic natural landscape — mountains and mist"
+          width="2400" height="1600"
+          fetchpriority="high">
+      </div>
+      <div class="hero-inner">
+        <p class="eyebrow">ETHEREA Journeys · India &amp; Worldwide</p>
+        <h1>Let us design<br><em>your journey.</em></h1>
+        <p class="lead">Journeys shaped around how you want to travel — thoughtful places, meaningful experiences and the freedom to discover at your own pace.</p>
+        <a class="btn btn-hero" href="#design">Let us design your journey →</a>
+      </div>
+    </section>
+
+    <!-- ── 2. How do you want to travel? ── -->
+    <section class="section travel-modes" id="feel" aria-labelledby="travel-modes-heading">
+      <header class="section-head reveal">
+        <h2 id="travel-modes-heading">How do you want to travel?</h2>
+      </header>
+      <div class="editorial-grid" id="travel-modes" role="list"></div>
+    </section>
+
+    <!-- ── 3. Statement ── -->
+    <section class="statement" aria-labelledby="statement-heading">
+      <div class="statement-inner reveal">
+        <h2 id="statement-heading">Your journey<br>should feel<br><em>like yours.</em></h2>
+        <p>We don't believe great travel starts with a package.</p>
+        <p>It starts with a reason to go.</p>
+        <p>Tell us what you're looking for and we'll help shape the places, stays and experiences around it.</p>
+      </div>
+    </section>
+
+    <!-- ── 4. Experiences ── -->
+    <section class="section experiences" id="experiences" aria-labelledby="experiences-heading">
+      <header class="section-head reveal">
+        <h2 id="experiences-heading">Go beyond the itinerary.</h2>
+      </header>
+      <div class="pillar-grid" id="experience-list"></div>
+    </section>
+
+    <!-- ── 5. Wellness ── -->
+    <section class="wellness" id="wellness" aria-labelledby="wellness-heading">
+      <div class="wellness-image">
+        <img id="wellness-img"
+          src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=85"
+          alt="A serene wellness retreat surrounded by still water and morning mist"
+          width="1400" height="1800" loading="lazy">
+      </div>
+      <div class="wellness-content">
+        <p class="eyebrow">Etherea Wellness</p>
+        <h2 id="wellness-heading">Travel to<br><em>feel better.</em></h2>
+        <p class="section-lead">Thoughtful wellness escapes designed around rest, renewal, movement, nature and meaningful time for yourself.</p>
+        <p class="region">India · Worldwide</p>
+        <div class="wellness-grid" id="wellness-list"></div>
+      </div>
+    </section>
+
+    <!-- ── 6. Journey Stories ── -->
+    <section class="section journeys" id="journeys" aria-labelledby="journeys-heading">
+      <header class="section-head reveal">
+        <h2 id="journeys-heading">Journey stories</h2>
+      </header>
+      <div class="journey-grid" id="destination-list"></div>
+    </section>
+
+    <!-- ── 7. Design Your Journey ── -->
+    <section class="design" id="design" aria-labelledby="design-heading">
+      <div class="design-inner">
+        <header class="section-head invert reveal">
+          <h2 id="design-heading">Let us design<br><em>your journey.</em></h2>
+          <p class="section-lead">Tell us what you're imagining.<br>You don't need to know exactly where to go.</p>
+        </header>
+
+        <form class="journey-form" id="journey-form" novalidate>
+
+          <fieldset class="form-block" id="fieldset-travellers">
+            <legend>Who are you travelling with?</legend>
+            <div class="pills" data-field="travellers"></div>
+          </fieldset>
+
+          <fieldset class="form-block" id="fieldset-looking">
+            <legend>What are you looking for?</legend>
+            <div class="pills pills-multi" data-field="looking"></div>
+          </fieldset>
+
+          <fieldset class="form-block" id="fieldset-region">
+            <legend>Where are you thinking?</legend>
+            <div class="pills" data-field="region"></div>
+          </fieldset>
+
+          <fieldset class="form-block" id="fieldset-when">
+            <legend>When?</legend>
+            <div class="pills" data-field="when"></div>
+          </fieldset>
+
+          <fieldset class="form-block" id="fieldset-feel">
+            <legend>How do you want it to feel?</legend>
+            <div class="pills pills-multi" data-field="feel"></div>
+          </fieldset>
+
+          <div class="field field-wide">
+            <label for="aspiration">Tell us what you're imagining</label>
+            <textarea id="aspiration" name="aspiration" rows="7" maxlength="4000" required
+              placeholder="We want a relaxed two-week journey through Japan with beautiful boutique hotels, great food, some nature and a few experiences our children will remember."></textarea>
+            <p class="field-error" data-error="aspiration" hidden></p>
+          </div>
+
+          <div class="contact-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <p class="field-error" data-error="name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="phone">WhatsApp / Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+              <p class="field-error" data-error="phone" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <p class="field-error" data-error="email" hidden></p>
+            </div>
+          </div>
+
+          <button class="btn btn-light" type="submit">Start my journey →</button>
+        </form>
+
+        <div class="success-panel" id="success-panel" hidden aria-live="polite">
+          <p class="eyebrow light">Your journey starts here</p>
+          <h2>Thank you for sharing<br><em>what you're imagining.</em></h2>
+          <p class="success-lead">We'll be in touch.</p>
+          <p class="journey-ref" id="journey-ref"></p>
+          <button class="btn btn-ghost" type="button" id="reset-form">Share another idea</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 8. Final cinematic CTA ── -->
+    <section class="final-cta" id="final-cta" aria-label="Design my journey">
+      <div class="final-cta-media">
+        <img id="final-cta-img"
+          src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2400&q=88"
+          alt="A lone traveller on a mountain path at golden hour"
+          width="2400" height="1350" loading="lazy">
+      </div>
+      <div class="final-cta-inner">
+        <h2>Where would you<br><em>like to go?</em></h2>
+        <p>Or perhaps the better question is:<br>How would you like to feel when you get there?</p>
+        <a class="btn btn-ghost" href="#design">Design my journey →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">ETHEREA</p>
+    <p class="footer-tag">Curated Journeys. Created Around You.</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
