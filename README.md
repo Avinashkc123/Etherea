@@ -13,6 +13,9 @@ etherea/
 ├── index.html
 ├── css/style.css
 ├── js/main.js
+├── js/content.js
+├── apps-script/ContentAPI.gs
+├── content/
 ├── images/
 └── README.md
 ```
@@ -47,6 +50,8 @@ All editable content lives at the top of `js/main.js` inside `CONFIG`:
 - `CONFIG.form` — all form pill options
 
 Change values in `CONFIG` only. The HTML does not need to change.
+
+Journey Stories, Experiences and Wellness can also be edited from a separate Google Sheet. See `content/SETUP.md`. Until a content API URL is added, the site uses this hardcoded `CONFIG` content.
 
 ## Connect the form
 

@@ -1,0 +1,5 @@
+id,active,order,title,description,image
+private-moments,TRUE,1,PRIVATE MOMENTS,Places and experiences away from the obvious.,https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=1400&q=82
+culture-craft,TRUE,2,CULTURE & CRAFT,"Discover the people, traditions and stories behind a place.",https://images.unsplash.com/photo-1533050487297-09b450131914?auto=format&fit=crop&w=1400&q=82
+food-flavour,TRUE,3,FOOD & FLAVOUR,Experience destinations through their food and local flavours.,https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=82
+nature-adventure,TRUE,4,NATURE & ADVENTURE,From quiet landscapes to extraordinary encounters.,https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=82

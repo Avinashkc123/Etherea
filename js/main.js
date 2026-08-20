@@ -394,53 +394,74 @@ function buildTravelModes() {
   });
 }
 
-function buildExperiences() {
+function buildExperiences(items) {
   const grid = document.getElementById("experience-list");
   if (!grid) return;
-  CONFIG.experiences.forEach((exp, i) => {
-    const img = (CONFIG.images.experiences || [])[i] || {};
+  const list = items || window.EthereaContent?.fallbackContent().experiences || [];
+  const html = window.EthereaContent?.escapeHtml || ((value) => value);
+
+  list.forEach((exp, i) => {
+    const fallback = (CONFIG.images.experiences || [])[i] || {};
+    const imageUrl = exp.image || fallback.url || "";
     const el = document.createElement("article");
     el.className = "pillar-item reveal";
-    if (img.url) {
+    if (imageUrl) {
       el.innerHTML = `
-        <img src="${img.url}" alt="${img.alt || ""}" loading="lazy" width="700" height="438">
+        <img src="${html(imageUrl)}" alt="${html(exp.imageAlt || exp.title || "")}" loading="lazy" width="700" height="438">
         <div class="pillar-copy">
-          <h3>${exp.title}</h3>
-          <p>${exp.text}</p>
+          <h3>${html(exp.title)}</h3>
+          <p>${html(exp.description)}</p>
         </div>`;
+      window.EthereaContent?.attachImageFallback(el.querySelector("img"), fallback.url);
     } else {
-      el.innerHTML = `<div class="pillar-copy" style="position:static;color:var(--charcoal);padding:1.5rem"><h3>${exp.title}</h3><p>${exp.text}</p></div>`;
+      el.innerHTML = `<div class="pillar-copy" style="position:static;color:var(--charcoal);padding:1.5rem"><h3>${html(exp.title)}</h3><p>${html(exp.description)}</p></div>`;
     }
     grid.appendChild(el);
   });
 }
 
-function buildWellness() {
+function buildWellness(items) {
   const grid = document.getElementById("wellness-list");
   if (!grid) return;
-  CONFIG.wellness.forEach((item) => {
+  const list = items || window.EthereaContent?.fallbackContent().wellness || [];
+  const html = window.EthereaContent?.escapeHtml || ((value) => value);
+
+  list.forEach((item) => {
     const el = document.createElement("article");
     el.className = "wellness-item reveal";
-    el.innerHTML = `<h3>${item.title}</h3><p>${item.text}</p>`;
+    el.innerHTML = `<h3>${html(item.title)}</h3><p>${html(item.description)}</p>`;
     grid.appendChild(el);
   });
+
+  const wellnessImg = document.getElementById("wellness-img");
+  const sheetImage = list.find((item) => item.image)?.image;
+  if (wellnessImg && sheetImage && sheetImage !== wellnessImg.src) {
+    const original = CONFIG.images.wellness?.url || wellnessImg.src;
+    wellnessImg.src = sheetImage;
+    window.EthereaContent?.attachImageFallback(wellnessImg, original);
+  }
 }
 
-function buildDestinations() {
+function buildDestinations(items) {
   const grid = document.getElementById("destination-list");
   if (!grid) return;
-  CONFIG.destinations.forEach((dest, i) => {
-    const img = CONFIG.images.destinations[i] || {};
+  const list = items || window.EthereaContent?.fallbackContent().journeys || [];
+  const html = window.EthereaContent?.escapeHtml || ((value) => value);
+
+  list.forEach((dest, i) => {
+    const fallback = CONFIG.images.destinations[i] || {};
+    const imageUrl = dest.image || fallback.url || "";
     const el = document.createElement("a");
     el.className = "journey-card reveal";
     el.href = "#design";
     el.innerHTML = `
       <div class="media">
-        <img src="${img.url}" alt="${img.alt}" loading="lazy" width="600" height="750">
+        <img src="${html(imageUrl)}" alt="${html(dest.imageAlt || dest.title)}" loading="lazy" width="600" height="750">
       </div>
-      <h3>${dest.name}</h3>
-      <p>${dest.caption}</p>
-      <span class="link">Explore the possibility →</span>`;
+      <h3>${html(dest.title)}</h3>
+      <p>${html(dest.headline)}</p>
+      <span class="link">${html(dest.cta || "Explore the possibility →")}</span>`;
+    window.EthereaContent?.attachImageFallback(el.querySelector("img"), fallback.url);
     grid.appendChild(el);
   });
 }
@@ -597,16 +618,21 @@ function initHero() {}
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   initImages();
   initHero();
   buildTravelModes();
-  buildExperiences();
-  buildWellness();
-  buildDestinations();
   buildForm();
   initHeader();
   initMenu();
-  initReveal();
   initFormSubmit();
+
+  const content = window.EthereaContent
+    ? await window.EthereaContent.load()
+    : null;
+
+  buildExperiences(content?.experiences);
+  buildWellness(content?.wellness);
+  buildDestinations(content?.journeys);
+  initReveal();
 });
