@@ -4,10 +4,11 @@
  * All editable content lives in the CONFIG object at the top.
  * To change destinations, experiences, images or form options, edit CONFIG only.
  *
- * Form submission:
- * Replace submitForm() to connect to Formspree, Cloudflare Forms,
- * Google Forms or any endpoint — no other code needs to change.
+ * Form submissions are sent to the Google Apps Script web app configured below.
  */
+
+const GOOGLE_APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbzRQLd8-OvDLGtqH4zhPVtTB-FeufnMwO67u_i9f30SDLY4F8R7G-WJ1nboyQIefNlm/exec";
 
 // ─── CONFIGURATION ────────────────────────────────────────────────────────────
 
@@ -221,18 +222,66 @@ const CONFIG = {
 };
 
 // ─── FORM SUBMISSION ──────────────────────────────────────────────────────────
-// Replace ONLY this function to connect a real endpoint.
-// It receives the validated FormData object and must return a Promise.
-//
-// Examples:
-//   Formspree: fetch("https://formspree.io/f/YOUR_ID", { method:"POST", body: data })
-//   Cloudflare: fetch("/submit", { method:"POST", body: data })
-//   Google Apps Script: fetch("https://script.google.com/macros/s/YOUR_ID/exec", …)
 
-async function submitForm(data) {
-  // ── Prototype: simulate a 600ms network call ──
-  await new Promise((resolve) => setTimeout(resolve, 600));
-  return { ok: true };
+const FORM_SUBMIT_ERROR =
+  "We couldn't send your journey request right now. Please try again or contact us directly.";
+
+function buildSubmissionPayload(formData, reference) {
+  return {
+    reference,
+    name: (formData.get("name") || "").trim(),
+    phone: (formData.get("phone") || "").trim(),
+    email: (formData.get("email") || "").trim(),
+    travellingWith: formData.get("travellers") || "",
+    lookingFor: formData.getAll("looking").join(", "),
+    destination: formData.get("region") || "",
+    when: formData.get("when") || "",
+    feeling: formData.getAll("feel").join(", "),
+    message: (formData.get("aspiration") || "").trim(),
+  };
+}
+
+async function submitForm(payload) {
+  const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error("Submission failed");
+  }
+
+  return response;
+}
+
+function getOrCreateFormSubmitError(form) {
+  let el = form.querySelector(".form-submit-error");
+  if (!el) {
+    el = document.createElement("p");
+    el.className = "form-submit-error field-error";
+    el.setAttribute("role", "alert");
+    el.hidden = true;
+    const submitBtn = form.querySelector("[type='submit']");
+    form.insertBefore(el, submitBtn);
+  }
+  return el;
+}
+
+function showFormSubmitError(form, message) {
+  const el = getOrCreateFormSubmitError(form);
+  el.textContent = message;
+  el.hidden = false;
+}
+
+function clearFormSubmitError(form) {
+  const el = form.querySelector(".form-submit-error");
+  if (el) {
+    el.hidden = true;
+    el.textContent = "";
+  }
 }
 
 // ─── ID GENERATION ────────────────────────────────────────────────────────────
@@ -485,22 +534,27 @@ function initFormSubmit() {
 
     // Clear any prior errors
     showErrors(form, {});
+    clearFormSubmitError(form);
 
     const submitBtn = form.querySelector("[type='submit']");
     if (submitBtn) submitBtn.disabled = true;
 
     try {
-      const data = new FormData(form);
-      await submitForm(data);
+      const formData = new FormData(form);
+      const reference = generateRef();
+      const payload = buildSubmissionPayload(formData, reference);
 
-      const ref = generateRef();
-      if (refEl) refEl.textContent = ref;
+      await submitForm(payload);
+
+      if (refEl) refEl.textContent = reference;
+      form.reset();
       form.hidden = true;
       if (successPanel) {
         successPanel.hidden = false;
         successPanel.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     } catch {
+      showFormSubmitError(form, FORM_SUBMIT_ERROR);
       if (submitBtn) submitBtn.disabled = false;
     }
   });
