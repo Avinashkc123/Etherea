@@ -1,0 +1,17 @@
+plumbing-boq-agent
+plumbing-boq-agent/**
+apps-script
+apps-script/**
+node_modules
+.git
+.DS_Store
+.npmrc
+.wrangler
+.agent-serve
+**/node_modules
+**/.agent-serve
+**/memory
+**/package-lock.json
+/_worker.js
+/_routes.json
+/functions
