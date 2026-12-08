@@ -1,0 +1,19 @@
+{
+  "name": "plumbing-boq-agent",
+  "private": true,
+  "type": "module",
+  "description": "House KNS plumbing BoQ parser and vendor comparison agent",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "agent-sdk dev"
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.7.8",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "6.0.3"
+  }
+}
